@@ -57,7 +57,8 @@
 
 ## 介面預覽
 
-<img width="1920" height="879" alt="d014307c-bc01-42b8-b2fd-a88f14c6c89f" src="https://github.com/user-attachments/assets/c00135ca-439d-4638-aca0-b36f02f3bf52" /><img width="1920" height="879" alt="cddf08b7-a96e-4b03-a2d5-44459a5d9651" src="https://github.com/user-attachments/assets/c2c169a4-c9fc-4b5e-90d1-6fdbe8c50502" /><img width="1920" height="879" alt="31c6b3b7-46c9-45f8-a500-48a9a20bc71c" src="https://github.com/user-attachments/assets/727d0922-2eb2-498e-96b7-db52f1b4e92e" /><img width="1920" height="879" alt="a920c547-ccbf-458a-88c0-1cac1da69ef9" src="https://github.com/user-attachments/assets/554e1528-a986-4efe-8ac6-cc3a0338a18c" />
+<img width="1920" height="879" alt="d014307c-bc01-42b8-b2fd-a88f14c6c89f" src="https://github.com/user-attachments/assets/c00135ca-439d-4638-aca0-b36f02f3bf52" /><img width="1920" height="879" alt="cddf08b7-a96e-4b03-a2d5-44459a5d9651" src="https://github.com/user-attachments/assets/c2c169a4-c9fc-4b5e-90d1-6fdbe8c50502" /><img width="1920" height="879" alt="31c6b3b7-46c9-45f8-a500-48a9a20bc71c" src="https://github.com/user-attachments/assets/727d0922-2eb2-498e-96b7-db52f1b4e92e" /><img width="1920" height="879" alt="a920c547-ccbf-458a-88c0-1cac1da69ef9" src="https://github.com/user-attachments/assets/554e1528-a986-4efe-8ac6-cc3a0338a18c" /><img width="442" height="902" alt="c2f4415f-ba61-4b38-9b9d-8a09dab09b54" src="https://github.com/user-attachments/assets/3e3e8d04-8ce7-4798-adae-a595e1f286b2" />
+
 
 ---
 
