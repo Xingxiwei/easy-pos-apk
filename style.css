@@ -1,0 +1,1095 @@
+/* =========================
+   基礎設定
+========================= */
+body{
+    font-family: Arial, sans-serif;
+    background: #f5f6f8;
+    margin: 0;
+    padding: 15px;
+    color: #333;
+}
+
+h1,h2{
+    text-align: center;
+}
+
+/* =========================
+   系統載入
+========================= */
+#systemLoader{
+    text-align:center;
+    padding:10px;
+    color:#666;
+}
+
+/* =========================
+   Header
+========================= */
+.top-header{
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 15px;
+}
+
+.header-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.admin-link button{
+    padding:8px 12px;
+    border:none;
+    background:#333;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.today-summary{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px,1fr));
+    gap:10px;
+    margin-top:10px;
+}
+
+.summary-card{
+    background:#fff;
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 2px 6px rgba(0,0,0,0.06);
+}
+
+.summary-card h2{
+    margin:5px 0 0;
+}
+
+/* =========================
+   開台區
+========================= */
+.new-table-panel{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.06);
+}
+
+.form-row{
+    margin-bottom:10px;
+}
+
+select,button,input{
+    width:100%;
+    padding:10px;
+    font-size:15px;
+    margin-top:5px;
+    border-radius:8px;
+    border:1px solid #ddd;
+}
+
+button{
+    background:#2d7ef7;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d66d1;
+}
+
+/* =========================
+   商品區
+========================= */
+.product-panel{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.06);
+}
+
+.product-list {
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap:10px;
+}
+
+/* 🛒 統一快捷商品卡片 - 三端自適應防變形 CSS (執漏 1 完美版) */
+.product-item {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    padding: 10px 12px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+    box-sizing: border-box !important;
+    width: 100% !important; /* 💡 解鎖！讓它自動填滿 Grid 網格，不再縮死 100px */
+    height: auto !important; /* 💡 解鎖！解除高度鎖死，隨內容自動撐開 */
+}
+
+/* 確保左側標籤和文字橫向鋪開 */
+.product-item label {
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+/* 名字文字層：允許正常折行，絕對不准垂直疊字 */
+.product-item .prod-name-wrapper {
+    flex: 1 !important;
+    min-width: 0 !important;
+    font-weight: bold !important;
+    font-size: 14px !important;
+    color: #1a202c !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+}
+
+.product-item .prod-name-wrapper span {
+    display: block !important;
+    word-break: break-word !important;
+    white-space: normal !important; /* 💡 允許長名字正常橫向換行 */
+}
+
+/* 右側加減號按鈕：鎖死形狀，手機 PDA 絕不壓扁 */
+.product-item .qty-counter {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+    margin-left: 6px !important;
+}
+
+/* =========================
+   Tabs
+========================= */
+.status-tabs{
+    display:flex;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+.tab-btn{
+    flex:1;
+    padding:10px;
+    border:none;
+    background:#ddd;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.tab-btn.active{
+    background:#2d7ef7;
+    color:white;
+}
+
+/* =========================
+   桌位區
+========================= */
+.table-section{
+    margin-bottom:20px;
+}
+
+.table-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill,minmax(250px,1fr));
+    gap:12px;
+}
+
+/* =========================
+   卡片
+========================= */
+.card{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+.table-name{
+    font-size:18px;
+    font-weight:bold;
+}
+
+.timer{
+    font-size:26px;
+    margin:10px 0;
+    color:green;
+}
+
+.timer.expired{
+    color:red;
+}
+
+.timer.completed{
+    color:gray;
+}
+
+/* =========================
+   按鈕
+========================= */
+.card button{
+    margin-top:6px;
+    padding:8px;
+    border-radius:6px;
+    border:none;
+    cursor:pointer;
+    width:100%;
+}
+
+.card button:hover{
+    opacity:0.9;
+}
+
+.delete-btn{
+    background:red;
+    color:white;
+}
+
+/* =========================
+   Modal (通用版彈窗完全美化)
+========================= */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: modalFadeIn 0.25s ease-out;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    width: 360px;
+    max-width: 90%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+#modalTitle {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    margin: 0 0 15px 0;
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.countdown {
+    font-size: 40px;
+    margin: 10px 0;
+    font-weight: bold;
+    color: #f25f5c;
+    text-align: center;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+#modalConfirmBtn { background: #2d7ef7; color: white; }
+#modalConfirmBtn:hover { background: #1d66d1; }
+#modalCancelBtn { background: #95a5a6; color: white; }
+#modalCancelBtn:hover { background: #7f8c8d; }
+
+/* =========================
+   加購彈窗內部商品精準排版
+========================= */
+.modal-prod-list {
+    max-height: 240px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 5px;
+}
+
+.modal-prod-label {
+    display: flex !important;
+    align-items: center;
+    padding: 12px 10px;
+    margin-bottom: 8px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.modal-prod-label:hover {
+    background: #eef5ff;
+    border-color: #bcd6ff;
+}
+
+.prod-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    flex-grow: 1;
+    text-align: left;
+}
+
+.prod-price {
+    font-size: 15px;
+    color: #f39c12;
+    margin-right: 15px;
+    font-weight: 600;
+}
+
+.modal-prod-checkbox {
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 !important;
+    cursor: pointer;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* =========================
+   提示條
+========================= */
+.alarm-banner{
+    position:fixed;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+    background:red;
+    color:white;
+    padding:10px 20px;
+    border-radius:8px;
+}
+
+/* ===================================================
+   追加：加購/確認彈窗、轉場效果與 PDA 滾動防變形處理
+=================================================== */
+#modalBody div {
+    word-break: break-all; /* 防止文字過長爆邊 */
+}
+
+#modalCancelBtn, #modalConfirmBtn {
+    transition: opacity 0.2s;
+}
+
+#modalCancelBtn:active, #modalConfirmBtn:active {
+    opacity: 0.7; /* 適合 PDA 與手機觸控的點擊回饋 */
+}
+
+/* 開台按鈕顏色動態切換的絲滑動畫 */
+#startTableBtn {
+    transition: background-color 0.25s ease;
+}
+
+.modal-p-scroll-box {
+    max-height: 200px;         /* 鎖定最大高度 */
+    overflow-y: auto;          /* 縱向超出時自動出現滾動條 */
+    overflow-x: hidden;         /* 🔒 強制鎖死橫向滾動條 */
+    padding: 5px;
+    margin: 10px 0;
+    text-align: left;
+}
+
+.modal-p-row-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 5px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.modal-p-row-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 0 12px 0 0;        /* 方便 PDA 手指點擊 */
+}
+
+.modal-p-row-item .p-name {
+    flex: 1;
+}
+
+.modal-p-row-item .p-price {
+    color: #666;
+    font-weight: bold;
+}
+
+/* 專屬時間按鈕自適應容器 - 通用版穩定核心 */
+.time-btn-group {
+    display: flex !important;    /* 啟用彈性 Flex 布局 */
+    flex-wrap: wrap !important;  /* 核心：寬度唔夠，下一個按鈕自動整齊換行！ */
+    gap: 4px !important;         /* 按鈕上下左右完美留空隙 */
+    margin-bottom: 8px !important; /* 與下面「加購商品」按鈕保持美觀距離 */
+    width: 100% !important;
+}
+
+/* 控管容器裡面的每一對加減按鈕小組 */
+.time-btn-group > div {
+    flex: 1 1 calc(33.33% - 4px) !important; /* 默認一行自動排 3 個時間組，可隨螢幕縮放 */
+    min-width: 65px !important;             /* 防止按鈕擠壓到字體重疊 */
+    box-sizing: border-box !important;
+}
+
+/* 讓動態產生的加減 button 大細更好看、邊角圓滑 */
+.time-btn-group button {
+    border: none !important;
+    border-radius: 4px !important;
+    color: white !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    transition: opacity 0.2s !important;
+}
+
+.time-btn-group button:hover {
+    opacity: 0.85 !important;
+}
+
+/* ===================================================
+   ⏰ 彈窗文字顯形防禦 - 強制修正加減時間文字變白或隱形問題
+=================================================== */
+#unifiedModal {
+    z-index: 99999 !important; /* 💡 強制頂格，全系統最高層級，任何會員面板都遮佢唔到 */
+}
+#unifiedModal #modalBody {
+    color: #1a202c !important;    /* 💡 強制使用高對比度深灰色/黑色字體，拒絕變白 */
+    font-size: 16px !important;   /* 💡 強制維持 16px 大小，防止被縮小 */
+    line-height: 1.5 !important;  /* 💡 舒適的行高 */
+    display: block !important;    /* 💡 強制顯示 */
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* 確保裡面的 bold 或者 strong 標籤一樣能看清 */
+#unifiedModal #modalBody b, 
+#unifiedModal #modalBody strong {
+    color: #000000 !important;    /* 💡 粗體字強制用純黑色，非常醒目 */
+    font-weight: bold !important;
+}
+
+/* 🚨 針對「已到時」Tab 按鈕的強烈闪烁（藍色變橘紅，極度醒目） */
+@keyframes tab-blink-red {
+    0% {
+        background-color: #2d7ef7; /* 原本的科技藍 */
+        box-shadow: 0 0 0px rgba(242, 95, 92, 0);
+    }
+    50% {
+        background-color: #f25f5c; /* 警告紅色 */
+        box-shadow: 0 0 15px #f25f5c; /* 紅色外發光 */
+    }
+    100% {
+        background-color: #2d7ef7;
+        box-shadow: 0 0 0px rgba(242, 95, 92, 0);
+    }
+}
+
+/*  當觸發條件時，綁定這個 Class */
+.tab-flash-warning {
+    animation: tab-blink-red 0.8s infinite !important; /* 0.8秒閃一次，比桌號更快、更急促 */
+    color: white !important;
+    font-weight: bold !important;
+}
+
+/* 寄存到期提示框 */
+.expiry-toast {
+    position: fixed;
+    z-index: 99999; /* 確保在最上層，不被其他收銀元件遮擋 */
+    background: #1e293b; /* 質感深灰色 */
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    border-left: 4px solid #f59e0b; /* 橙黃色警告條 */
+    box-sizing: border-box;
+    opacity: 1;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    
+    /* 💻 預設：電腦端（闊螢幕）排版 */
+    bottom: 25px;
+    right: 25px;
+    max-width: 350px; /* 限制寬度，避免電腦端拉得太長 */
+    animation: slide-in-right 0.3s ease-out;
+}
+
+/* 💻 電腦端登場動畫：從右側滑入 */
+@keyframes slide-in-right {
+    from { transform: translateX(100px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* 📱 Android / 細螢幕自適應（當螢幕寬度小於 600 像素時自動啟用） */
+@media screen and (max-width: 600px) {
+    .expiry-toast {
+        bottom: 15px;
+        left: 15px;
+        right: 15px; /* 左右各留 15px 空隙，自動撐滿底部 */
+        max-width: none; /* 取消寬度限制 */
+        animation: slide-in-bottom 0.3s ease-out;
+    }
+}
+
+/* 📱 Android 端登場動畫：由最底部向上滑入 */
+@keyframes slide-in-bottom {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* 寄存到期提示框 end */
+
+/*  寄存到期呼吸灯閃爍動畫效果 (一明一暗緩慢過渡) */
+@keyframes expiryPulse {
+    0% {
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        opacity: 1;
+    }
+    50% {
+        /* 閃爍到最亮時，背後帶有微弱的紅色光暈，並稍微有一點點透明度變化 */
+        box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+        background-color: #fee2e2; /* 稍微變淺紅，突出對比 */
+    }
+    100% {
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        opacity: 1;
+    }
+}
+
+/* 綁定動畫的 CSS Class */
+.expired-pulse-card {
+    animation: expiryPulse 2s infinite ease-in-out !important; /* 2秒循環一次，無限循環 */
+}
+/*  寄存到期呼吸灯閃爍動畫效果 (一明一暗緩慢過渡) end*/
+
+/* 0717预约新增 */
+/* 1. 火車軌的外殼容器：負責提供橫向滾動條 */
+.time-track-wrapper {
+    width: 100%;
+    overflow-x: auto; /* 寬度不夠時允許橫向滾動 */
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+/* 2. 火車軌主容器：讓 24 小時橫向一字排開，並作為預約條定位的基準 */
+.time-track-container {
+    display: flex; /* ⚡ 關鍵：讓時間刻度橫向並排！ */
+    position: relative; /* ⚡ 關鍵：讓絕對定位的預約條參考此容器 */
+    width: 1200px; /* 固定的火車軌總長度，確保刻度有足夠寬度 */
+    height: 80px; /* 給予一定高度，上方放時間，下方放預約條 */
+    border-bottom: 2px dashed #cbd5e1;
+    padding-bottom: 10px;
+}
+
+/* 3. 每一個小時的刻度樣式 */
+.time-scale-hour {
+    flex: 1; /* 平均分配 24 小時的寬度 */
+    text-align: left;
+    font-size: 12px;
+    color: #64748b;
+    border-left: 1px solid #e2e8f0;
+    padding-left: 4px;
+    height: 100%;
+    user-select: none;
+}
+
+/* 4. 浮在火車軌上的預約方塊 (橫向 Bar) */
+.reservation-block {
+    position: absolute; /* 絕對定位，根據時間算出來的 left 和 width 擺放 */
+    bottom: 5px; /* 貼在火車軌底部 */
+    height: 35px;
+    border-radius: 6px;
+    color: white;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    z-index: 10;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.reservation-block:hover {
+    transform: scale(1.02);
+    z-index: 20;
+}
+
+/* 5. 預約條的不同狀態顏色 */
+.reservation-block.table-a {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8); /* 藍色：等待中 */
+}
+
+.reservation-block.vip {
+    background: linear-gradient(135deg, #10b981, #047857); /* 綠色：已入座 */
+}
+/* 0717预约新增 end */
+
+/* 0723新增库存管理功能  */
+/* ==========================================================================
+   📦 第一部分：公共外殼與彈窗框架 (打開任何視圖都共用)
+   ========================================================================== */
+
+/* 半透明遮罩層 (背景鎖死) */
+.inv-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+    padding: 6px; /* 🚀 留少少邊，放大彈窗 */
+    box-sizing: border-box;
+    touch-action: none; /* 防背景滑動穿透 */
+}
+.inv-modal-overlay.active { display: flex; }
+
+/* 彈窗白色主體卡片 */
+.inv-modal-container {
+    background: #ffffff;
+    border-radius: 16px;
+    width: 98vw;      /* 🚀 手機版放大：佔螢幕 98% 寬 */
+    height: 94vh;     /* 🚀 手機版放大：佔螢幕 94% 高 */
+    max-width: 650px;
+    max-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* 彈窗頂部 Header (包含標題同 X 關閉掣) */
+.inv-modal-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+}
+
+/* 右上角 X 關閉按鈕 */
+.inv-modal-close-btn {
+    background: #e2e8f0;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #64748b;
+}
+
+/* 彈窗內容滾動區域 */
+.inv-modal-body {
+    padding: 16px 14px !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+}
+
+/* 視圖切換控制 (控制 Hub / 入庫表單 誰顯示) */
+.inv-view { display: none; }
+.inv-view.active { display: block; }
+
+
+/* ==========================================================================
+   🏠 第二部分：揿選單入【庫存中心】睇嘅樣式 (視圖 A：4 大卡片目錄)
+   ========================================================================== */
+
+/* 4 大卡片嘅網格佈局 (手機版單欄) */
+.inv-hub-grid {
+    display: grid;
+    grid-template-columns: 100%; 
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* 卡片本體 (1.入庫登記、2.查詢、3.盤點、4.領用) */
+.inv-hub-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.inv-hub-card:hover {
+    border-color: #2d7ef7;
+    background: #f8fafc;
+}
+
+/* 卡片左邊 Icon 圖標 */
+.hub-icon {
+    font-size: 26px;
+    padding: 8px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+/* 卡片標題與描述 */
+.hub-title { font-size: 15px; font-weight: 700; color: #1e293b; }
+.hub-desc { font-size: 12px; color: #64748b; margin-top: 2px; }
+
+
+/* ==========================================================================
+   📥 第三部分：揿入【入庫登記 / 查詢】後嘅樣式 (視圖 B & C：表單與表格)
+   ========================================================================== */
+
+/* 🛠️ 入庫登記表單輸入框 (修復右邊框被切掉) */
+.inv-view input,
+.inv-form-group input {
+    width: 100% !important;
+    box-sizing: border-box !important; /* 🚀 邊框算入寬度，解決破框 */
+    border: 1.5px solid #cbd5e1;
+    padding: 10px 12px !important;
+    border-radius: 8px;
+    font-size: 15px !important;
+}
+
+/* 表單佈局 (單/雙欄網格) */
+.inv-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.inv-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.inv-form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+}
+
+/* 按鈕：⬅️ 返回目錄 / ✅ 確認提交 */
+.inv-btn-back {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    color: #334155;
+}
+
+.inv-btn-primary {
+    background: #2d7ef7;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* 入庫查詢：數據表格 */
+.inv-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.inv-data-table th, .inv-data-table td {
+    padding: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+
+/* ==========================================================================
+   💻 第四部分：電腦版 RWD 自適應 (螢幕寬度 > 768px)
+   ========================================================================== */
+@media screen and (min-width: 769px) {
+    .inv-modal-container {
+        width: 760px !important;    /* 🚀 寬度收窄到 760px，畫面更精致不空曠 */
+        height: auto !important;   /* 🚀 核心靈魂：高度隨內容自動縮放，徹底消滅底部空白！ */
+        max-width: 900px;
+        max-height: 85vh;
+        border-radius: 20px;
+    }
+
+    .inv-modal-body {
+        padding: 28px !important;
+    }
+
+    /* 電腦版目錄恢復雙欄 (固定 2 欄，排版超整齊) */
+    .inv-hub-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 16px;
+    }
+
+    .inv-hub-card {
+        padding: 20px;
+        gap: 16px;
+    }
+
+    .hub-icon {
+        font-size: 32px;
+        padding: 12px;
+    }
+
+    .hub-title { font-size: 17px; }
+    .hub-desc { font-size: 13px; }
+}
+.inv-btn-add-item {
+    width: 100%;
+    height: 44px; /* 🚀 符合 Android 44px 最小觸控規範 */
+    margin-top: 10px;
+    background: #0284c7;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+.inv-btn-add-item:active { background: #0369a1; }
+
+/* 📱 產品明細卡片 (代替表格) */
+.inv-cart-item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.inv-cart-info { flex: 1; }
+.inv-cart-title { font-weight: bold; font-size: 14px; color: #0f172a; }
+.inv-cart-sub { font-size: 12px; color: #64748b; margin-top: 2px; }
+
+/* 刪除按鈕 (大圖標) */
+.inv-cart-del {
+    background: #fee2e2;
+    color: #ef4444;
+    border: none;
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+}
+
+/* 🚀 提交按鈕容器：隨頁面內容自然排列 (Normal Flow) */
+.inv-form-submit-box {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed #cbd5e1; /* 加條淡灰虛線分隔明細同按鈕，視覺更清晰 */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.inv-bottom-bar {
+    position: static !important; /* 強制取消懸浮定位 */
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+/* 自訂下拉清單容器 */
+.inv-dropdown-menu {
+    display: none; /* 預設隱藏 */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 200px;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    z-index: 999;
+    margin-top: 4px;
+}
+
+/* 下拉單項 */
+.inv-dropdown-item {
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #1e293b;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.inv-dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.inv-dropdown-item:active, .inv-dropdown-item:hover {
+    background-color: #eff6ff;
+    color: #2563eb;
+}
+
+/* 庫存小標籤 */
+.inv-dropdown-stock {
+    font-size: 12px;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+/* 入库查询同修改 */
+.inbound-filter-panel {
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.filter-date-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap; /* 🎯 關鍵：空間不夠時自動順暢換行，絕不擠壓文字 */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.date-range-group {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex: 1 1 320px; /* 🎯 大屏給予足夠基礎寬度 (320px)，讓兩個日期框徹底舒展 */
+    min-width: 280px;
+}
+
+/* 💻 電腦 / 大屏：不限制死寬度，讓文字完全顯示 */
+.date-range-group input[type="date"] {
+    flex: 1;
+    min-width: 130px; /* 🎯 保證每個日期框至少有 130px 空間，完整顯示 YYYY-MM-DD */
+    height: 36px;
+    padding: 6px 8px;
+    font-size: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-sizing: border-box;
+    text-align: center;
+    color: #334155;
+    background-color: #ffffff;
+}
+
+.btn-reset-filter {
+    height: 36px;
+    padding: 0 16px;
+    background: #64748b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* 📱 手機 / 窄屏 (小於 500px)：重置掣獨佔一行，日期框滿寬 */
+@media (max-width: 500px) {
+    .filter-date-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .date-range-group {
+        width: 100%;
+        min-width: 0;
+        flex: 1;
+    }
+    .date-range-group input[type="date"] {
+        min-width: 0;
+        width: 0;
+        padding: 4px 2px !important;
+        font-size: 12px !important;
+    }
+    .date-range-group input[type="date"]::-webkit-calendar-picker-indicator {
+        margin: 0;
+        padding: 0;
+        width: 14px;
+    }
+    .btn-reset-filter {
+        width: 100%;
+    }
+}
+
+/* 入库查询同修改   end */
+/* 0723新增库存管理功能 end */
+
+/* 报表数据中心 */
+/* 預設（電腦版）：顯示 Tab 按鈕，隱藏下拉選單 */
+    .report-tabs-desktop { display: flex !important; }
+    .report-tabs-mobile { display: none !important; }
+
+    /* 📱 手機版 (螢幕寬度 <= 768px)：隱藏 Tab 按鈕，顯示下拉選單 */
+    @media (max-width: 768px) {
+        .report-tabs-desktop { display: none !important; }
+        .report-tabs-mobile { display: block !important; }
+    }
+/* 报表数据中心 end */

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>系統後台管理中心</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    .admin-section { background: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .flex-row { display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .flex-row input { flex: 1; min-width: 120px; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+    th { background: #f4f6f9; }
+    .btn-del { background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+    .btn-save { background: #e67e22; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    .back-btn { background: #34495e; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; margin-bottom: 20px; text-decoration: none; display: inline-block; }
+
+    /*  頂部 Tab 選單樣式 */
+    .admin-tab-bar {
+        display: flex;
+        gap: 8px;
+        margin-top: 15px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #2d7ef7;
+        padding-bottom: 10px;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    .admin-tab-btn {
+        padding: 10px 16px;
+        border: none;
+        border-radius: 6px;
+        background: #e2e8f0;
+        color: #475569;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 14px;
+        transition: all 0.2s ease;
+    }
+    .admin-tab-btn.active {
+        background: #2d7ef7;
+        color: white;
+    }
+</style>
+</head>
+<body style="background: #f8f9fa; padding: 20px; font-family: sans-serif;">
+
+<div style="position: relative; width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <a href="index.html" class="back-btn">⬅️ 返回前台工作台</a>
+</div>
+<h1>⚙️ 系統後台管理中心</h1>
+
+<script>
+    // 👑 後台初始化與儲存邏輯
+    document.addEventListener("DOMContentLoaded", function() {
+        const isExpress = localStorage.getItem("beadcafe_express_mode") === "true";
+        const toggle = document.getElementById("adminExpressModeToggle");
+        if (toggle) toggle.checked = isExpress;
+    });
+
+    function adminSaveExpressMode(isChecked) {
+        localStorage.setItem("beadcafe_express_mode", isChecked ? "true" : "false");
+        
+        // 彈出精美小提示
+        const tip = document.getElementById("adminConfigTip");
+        if (tip) {
+            tip.style.display = "inline";
+            setTimeout(() => { tip.style.display = "none"; }, 2500);
+        }
+    }
+
+
+</script>
+
+<details style="background:#fff3cd; border:1px solid #ffeeba; padding:10px 15px; margin-bottom:15px; border-radius:8px;">
+    <!-- <summary> 就是平時顯示喺出面嘅那行標題 -->
+    <summary style="font-weight: bold; color: #856404; cursor: pointer; font-size: 15px;">
+        ⚙️ 點擊展開/收起：數據備份與還原
+    </summary>
+<!-- 常駐區域：數據備份與店名設定 -->
+<div style="background:#fff3cd; border:1px solid #ffeeba; padding:15px; margin-bottom:20px; border-radius:8px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+        <div>
+            <h3 style="margin:0; color:#856404;">⚠️ 今日備份咗未？</h3>
+            <p style="margin:5px 0 0; font-size:14px;">每日營業前，請記得將數據存底到電腦/Email。</p>
+        </div>
+        <button onclick="exportData()" style="background:#e67e22; color:white; border:none; padding:12px 20px; border-radius:6px; cursor:pointer; font-weight:bold;">
+            💾 立即一鍵備份 (下載)
+        </button>
+    </div>
+    
+    <div style="border-top:1px solid #ffeeba; padding-top:12px; display:flex; align-items:center; gap:10px;">
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+        <button onclick="document.getElementById('importFile').click()" style="background:#3498db; color:white; border:none; padding:8px 15px; border-radius:4px; cursor:pointer; font-weight:bold;">
+            📤 選擇備份檔還原
+        </button>
+        <span style="font-size:13px; color:#555;">(如果不幸換機或數據損壞，請點此選取備份檔)</span>
+    </div>
+</div>
+</details>
+<div style="background: #fff9f3; border: 1px solid #fed7aa; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+    <!-- 店名標題與輸入框 -->
+    <span style="font-weight: bold; color: #7c2d12; font-size: 14px; white-space: nowrap;">🏪 店名:</span>
+    <input type="text" id="shopNameInput" placeholder="請輸入店鋪名稱" style="flex: 1 1 150px; min-width: 0; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; height: 38px; box-sizing: border-box;">
+    <input type="text" id="shopPhoneInput" placeholder="電話：如XXXXXXXX" maxlength="20" style="flex: 1 1 150px; min-width: 0; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; height: 38px; box-sizing: border-box;">
+
+    <!-- 儲存按鈕 -->
+    <button onclick="saveShopName()" style="width: auto !important; min-width: 80px; flex: 0 0 auto; background: #ea580c; color: white; border: none; padding: 0 16px; height: 38px; border-radius: 6px; font-size: 14px; font-weight: bold; cursor: pointer; white-space: nowrap; margin-left: auto;">
+        儲存
+    </button>
+</div>
+
+<!-- ⚙️ 後台模組切換區塊 (全模組 Tabs 版) -->
+<div style="background: white; padding: 16px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-left: 5px solid #2d7ef7;">
+    
+    <label style="font-weight: bold; color: #334155; font-size: 14px; display: block; margin-bottom: 10px;">
+        📌 請選擇要維護的模組：
+    </label>
+
+    <!-- 💻 電腦版 Tabs (橫排滾動 / 點擊切換) -->
+    <div class="report-tabs-desktop" style="display: flex; gap: 6px; border-bottom: 2px solid #e2e8f0; margin-bottom: 8px; overflow-x: auto; overflow-y: hidden; white-space: nowrap; padding-bottom: 6px; align-items: center;">
+        <button type="button" onclick="switchAdminSelect('tables')" id="adminTabBtn-tables" class="admin-tab-btn active" style="background: none; border: none; padding: 8px 12px; font-size: 14px; font-weight: bold; cursor: pointer; color: #2563eb; border-bottom: 2px solid #2563eb; margin-bottom: -6px; white-space: nowrap;">🪑 自定義營業桌位</button>
+        <button type="button" onclick="switchAdminSelect('packages')" id="adminTabBtn-packages" class="admin-tab-btn" style="background: none; border: none; padding: 8px 12px; font-size: 14px; font-weight: bold; cursor: pointer; color: #64748b; white-space: nowrap;">🎫 自定義時間套餐</button>
+        <button type="button" onclick="switchAdminSelect('buttons')" id="adminTabBtn-buttons" class="admin-tab-btn" style="background: none; border: none; padding: 8px 12px; font-size: 14px; font-weight: bold; cursor: pointer; color: #64748b; white-space: nowrap;">⏰ 自定義追加/減按鈕</button>
+        <button type="button" onclick="switchAdminSelect('products')" id="adminTabBtn-products" class="admin-tab-btn" style="background: none; border: none; padding: 8px 12px; font-size: 14px; font-weight: bold; cursor: pointer; color: #64748b; white-space: nowrap;">🛒 產品與庫存管理</button>
+        <button type="button" onclick="switchAdminSelect('platforms')" id="adminTabBtn-platforms" class="admin-tab-btn" style="background: none; border: none; padding: 8px 12px; font-size: 14px; font-weight: bold; cursor: pointer; color: #64748b; white-space: nowrap;">🎟️ 團購/第三方平台維護</button>
+        <button type="button" onclick="switchAdminSelect('members')" id="adminTabBtn-members" class="admin-tab-btn" style="background: none; border: none; padding: 8px 12px; font-size: 14px; font-weight: bold; cursor: pointer; color: #64748b; white-space: nowrap;">⚙️ 會員級別與積分設定</button>
+        <button type="button" onclick="switchAdminSelect('lockers')" id="adminTabBtn-lockers" class="admin-tab-btn" style="background: none; border: none; padding: 8px 12px; font-size: 14px; font-weight: bold; cursor: pointer; color: #64748b; white-space: nowrap;">📦 寄存服務參數設定</button>
+        <button type="button" onclick="switchAdminSelect('expenses')" id="adminTabBtn-expenses" class="admin-tab-btn" style="background: none; border: none; padding: 8px 12px; font-size: 14px; font-weight: bold; cursor: pointer; color: #64748b; white-space: nowrap;">💸 支出類別參數設定</button>
+    </div>
+
+    <!-- 📱 手機版 下拉選單 -->
+    <div class="report-tabs-mobile" style="margin-top: 4px;">
+        <select id="adminModuleSelect" onchange="switchAdminSelect(this.value)" style="width: 100%; padding: 10px; font-size: 15px; font-weight: bold; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; color: #1e293b; outline: none;">
+            <option value="tables">🪑 自定義營業桌位</option>
+            <option value="packages">🎫 自定義時間套餐</option>
+            <option value="buttons">⏰ 自定義追加/減按鈕</option>
+            <option value="products">🛒 產品與庫存管理</option>
+            <option value="platforms">🎟️ 團購/第三方平台維護</option>
+            <option value="members">⚙️ 會員級別與積分設定</option>
+            <option value="lockers">📦 寄存服務參數設定</option>
+            <option value="expenses">💸 支出類別參數設定</option>
+        </select>
+    </div>
+</div>
+
+<!--  🪑 桌位 -->
+<div id="tab-tables" class="admin-tab-content" style="display: block;">
+    <div class="admin-section">
+        <h3>🪑 自定義營業桌位</h3>
+
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 15px;">
+            <span style="font-weight: 600; font-size: 13.5px; color: #475569;">💳 卡片模式</span>
+            <label class="switch-toggle" style="position: relative; display: inline-block; width: 46px; height: 24px; margin: 0;">
+                <input type="checkbox" id="enableCardGridView" onchange="toggleCardGridView(this)" style="opacity: 0; width: 0; height: 0;">
+                <span class="switch-slider" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .3s; border-radius: 24px;"></span>
+            </label>
+        </div>
+        
+        <div class="flex-row">
+            <input type="text" id="tableName" placeholder="输入桌位號">
+            <button onclick="addTableMaster()" style="background:#2d7ef7; color:white; border:none; padding:8px 15px; border-radius:4px; cursor:pointer;">新增桌位</button>
+        </div>
+        <table>
+            <thead><tr><th>桌位編號</th><th>操作</th></tr></thead>
+            <tbody id="tableMasterBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<!--  🎫 時間套餐 -->
+<div id="tab-packages" class="admin-tab-content" style="display: none;">
+    <div class="admin-section">
+        <!-- 🎯 標題行 + iOS 風格滑動開關 -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
+            <h3 style="margin: 0;">🎫 自定義時間套餐</h3>
+            
+            <!-- ⏱️ 靚靚滑動開關容器 -->
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-weight: 600; font-size: 13.5px; color: #475569;">⏱️ 正向計時</span>
+                <label class="switch-toggle" style="position: relative; display: inline-block; width: 46px; height: 24px; margin: 0;">
+                    <input type="checkbox" id="enableStopwatchMode" onchange="toggleStopwatchMode(this)" style="opacity: 0; width: 0; height: 0;">
+                    <span class="switch-slider" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .3s; border-radius: 24px;"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="flex-row">
+            <input type="text" id="packageName" placeholder="输入套餐名稱">
+            <input type="number" id="packageMinutes" placeholder="输入分鐘數">
+            <input type="number" id="packagePrice" placeholder="输入價格">
+            <input type="number" id="packageTableCount" placeholder="佔用桌數(預設1)" value="1" min="1" style="width: 120px;">
+            <label style="display: flex; align-items: center; gap: 4px; font-size: 13.5px; cursor: pointer; user-select: none; background: #f1f5f9; padding: 6px 10px; border-radius: 4px; border: 1px solid #cbd5e1;">
+                <input type="checkbox" id="packageIsPass" style="cursor: pointer;">
+                <span style="font-weight: bold; color: #334155;">允許買次卡✓</span>
+            </label>
+            <button onclick="addPackage()" style="background:#2d7ef7; color:white; border:none; padding:8px 15px; border-radius:4px; cursor:pointer;">新增套餐</button>
+        </div>
+        <table>
+            <thead><tr><th>套餐名稱</th><th>分鐘</th><th>價格</th><th>佔用桌數</th><th>允許買次卡</th><th>操作</th></tr></thead>
+            <tbody id="packagesBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- 🎨 內置開關滑動特效 CSS -->
+<style>
+  .switch-toggle input:checked + .switch-slider {
+      background-color: #10b981 !important; /* 開啟時變綠色 */
+  }
+  .switch-toggle input:checked + .switch-slider:before {
+      transform: translateX(22px);
+  }
+  .switch-slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+</style>
+
+<!--  ⏰ 追加/減按鈕 -->
+<div id="tab-buttons" class="admin-tab-content" style="display: none;">
+    <div class="admin-section">
+        <h3>⏰ 自定義追加/减按鈕 (時間與金額)</h3>
+        <div class="flex-row">
+            <input type="number" id="timeOptValue" placeholder="输入加減分鐘" style="flex: 1; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px;">
+            <input type="number" id="timeOptPrice" placeholder="输入加扣價格" style="flex: 1; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px;">
+            <button onclick="addTimeOption()" style="background:#2d7ef7; color:white; border:none; padding:8px 15px; border-radius:4px; cursor:pointer;">新增時間與金額</button>
+        </div>
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th>加減分鐘數</th>
+                    <th>價格</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody id="timeOptionsBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<!--  🛒 產品與庫存 -->
+<div id="tab-products" class="admin-tab-content" style="display: none;">
+    <div class="admin-section">
+        <h3>🛒 產品與庫存管理</h3>
+        
+        <!-- 原本嘅新增產品列 -->
+        <div class="flex-row" style="gap: 10px; margin-bottom: 15px;">
+            <input type="text" id="productName" placeholder="輸入產品名稱" style="flex: 2;">
+            <select id="productType" style="padding: 8px;">
+                <option value="retail">🛒 客人加購/零售</option>
+                <option value="internal">💇‍♂️ 門店專用耗材</option>
+                <option value="both">🔄 兩用（可賣可院用）</option>
+            </select>
+            <input type="number" id="productPrice" placeholder="售價" min="0" style="width: 100px;">
+            <button onclick="addProduct()">新增產品</button>
+        </div>
+
+        <!--  1. 喺呢度加：【手機專用 快速查找列】 -->
+        <div style="background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 15px;">
+            <!-- 按鈕切換分類 -->
+            <div style="display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap;">
+                <button type="button" class="prod-filter-btn" onclick="setProductFilter('all', this)" style="flex: 1; min-width: 60px; padding: 8px 4px; font-size: 13px; font-weight: bold; border-radius: 6px; border: 1px solid #2d7ef7; background: #2d7ef7; color: white; cursor: pointer;">全部</button>
+                <button type="button" class="prod-filter-btn" onclick="setProductFilter('retail', this)" style="flex: 1; min-width: 60px; padding: 8px 4px; font-size: 13px; font-weight: bold; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; cursor: pointer;">🛒 零售</button>
+                <button type="button" class="prod-filter-btn" onclick="setProductFilter('internal', this)" style="flex: 1; min-width: 60px; padding: 8px 4px; font-size: 13px; font-weight: bold; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; cursor: pointer;">💇‍♂️ 耗材</button>
+                <button type="button" class="prod-filter-btn" onclick="setProductFilter('both', this)" style="flex: 1; min-width: 60px; padding: 8px 4px; font-size: 13px; font-weight: bold; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; cursor: pointer;">🔄 兩用</button>
+            </div>
+
+            <!-- 關鍵字搜尋框 -->
+            <input type="text" id="productSearchInput" oninput="filterProductList()" placeholder="🔍 輸入產品名稱快速過濾..." style="width: 100%; padding: 8px 12px; font-size: 14px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; background: #ffffff;">
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>產品名稱</th>
+                    <th>類型/用途</th>
+                    <th>售價</th>
+                    <th>庫存</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody id="productsBody"></tbody>
+        </table>
+    </div>
+</div>
+<!-- ✏️ 產品修改彈窗 -->
+<div id="editProductModal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 9999; justify-content: center; align-items: center;">
+    <div style="background: white; padding: 20px; border-radius: 12px; width: 90%; max-width: 400px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); position: relative;">
+        
+        <!-- 🎯 1. 右上角「取消 (✕)」按鈕 -->
+        <span onclick="closeEditModal()" style="position: absolute; top: 12px; right: 16px; font-size: 20px; color: #94a3b8; cursor: pointer; font-weight: bold; line-height: 1;">✕</span>
+
+        <!-- 標題 -->
+        <h3 style="margin-top: 0; margin-bottom: 15px; font-size: 18px; display: flex; align-items: center; gap: 6px;">✏️ 修改產品資料</h3>
+        
+        <input type="hidden" id="editProdIndex">
+        
+        <!-- 唯讀：名稱 -->
+        <div style="margin-bottom: 12px;">
+            <label style="font-size: 12px; color: #64748b; display: block; margin-bottom: 4px;">產品名稱 (不可修改)</label>
+            <input type="text" id="editProdName" readonly style="width: 100%; padding: 10px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;">
+        </div>
+
+        <!-- 唯讀：庫存 -->
+        <div style="margin-bottom: 12px;">
+            <label style="font-size: 12px; color: #64748b; display: block; margin-bottom: 4px;">目前庫存 (不可修改)</label>
+            <input type="text" id="editProdStock" readonly style="width: 100%; padding: 10px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;">
+        </div>
+
+        <!-- 可修改：售價 -->
+        <div style="margin-bottom: 12px;">
+            <label style="font-size: 12px; font-weight: bold; color: #334155; display: block; margin-bottom: 4px;">售價</label>
+            <input type="number" id="editProdPrice" min="0" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px;">
+        </div>
+
+        <!-- 可修改：用途 -->
+        <div style="margin-bottom: 20px;">
+            <label style="font-size: 12px; font-weight: bold; color: #334155; display: block; margin-bottom: 4px;">用途/類型</label>
+            <select id="editProdType" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; background: white;">
+                <option value="retail">🛒 客人加購/零售</option>
+                <option value="internal">💇‍♂️ 門店專用耗材</option>
+                <option value="both">🔄 兩用（可賣可院用）</option>
+            </select>
+        </div>
+
+        <!-- 🎯 2. 底部按鈕：停用同保存 1:1 平均左右放 -->
+        <div style="display: flex; gap: 10px; width: 100%;">
+            <button type="button" id="editProdDisableBtn" onclick="toggleDisableProduct()" style="flex: 1; height: 42px; background: #e11d48; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 4px;">
+                🚫 停用產品
+            </button>
+            <button type="button" onclick="saveProductEdit()" style="flex: 1; height: 42px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 4px; box-shadow: 0 2px 4px rgba(37,99,235,0.2);">
+                💾 儲存
+            </button>
+        </div>
+
+    </div>
+</div>
+<!--  🎟️ 團購/第三方平台 -->
+<div id="tab-platforms" class="admin-tab-content" style="display: none;">
+    <div class="admin-section">
+        <h3>🎟️ 团购/第三方平台维护</h3>
+        <div class="flex-row">
+            <input type="text" id="backendNewPlatformInput" placeholder="输入新平台名称">
+            <button onclick="addPlatformFromBackend()" style="background:#2d7ef7; color:white; border:none; padding:8px 15px; border-radius:4px; cursor:pointer;">添加平台</button>
+        </div>
+        <table>
+            <thead><tr><th>平台名</th><th>操作</th></tr></thead>
+            <tbody id="backendPlatformList"></tbody>
+        </table>
+    </div>
+</div>
+
+<!--  ⚙️ 會員級別與積分 -->
+<div id="tab-members" class="admin-tab-content" style="display: none;">
+    <div style="background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.05); font-family:sans-serif;">
+        <h3 style="margin-top:0; color:#1e293b; border-bottom:2px solid #f1f5f9; padding-bottom:10px;">⚙️ 會員級別與積分基礎設定</h3>
+        <div style="display:flex; gap:10px; margin-bottom:15px; flex-wrap:wrap; background:#f8fafc; padding:12px; border-radius:8px;">
+            <input type="text" id="lvlName" placeholder="級別名稱 (例: 至尊VIP)" style="padding:8px; border:1px solid #cbd5e1; border-radius:6px; flex:1;">
+            <input type="number" id="lvlDiscount" placeholder="折扣比例 (例: 85折填 0.85, 無折填 1)" step="0.01" style="padding:8px; border:1px solid #cbd5e1; border-radius:6px; flex:1;">
+            <input type="number" id="lvlRatio" placeholder="積分係數 (例: 1元充值送2分填 2)" step="0.1" style="padding:8px; border:1px solid #cbd5e1; border-radius:6px; flex:1;">
+            <button onclick="adminAddLevel()" style="background:#2d7ef7; color:#fff; border:none; padding:8px 18px; border-radius:6px; font-weight:bold; cursor:pointer;">➕ 新增等級</button>
+        </div>
+        <table style="width:100%; border-collapse:collapse; text-align:left; font-size:14px;">
+            <thead>
+                <tr style="background:#f1f5f9; color:#475569; border-bottom:2px solid #e2e8f0;">
+                    <th style="padding:10px;">級別名稱</th>
+                    <th style="padding:10px;">前台結帳折扣</th>
+                    <th style="padding:10px;">充值送積分比例</th>
+                    <th style="padding:10px; width:90px;">目前狀態</th>
+                    <th style="padding:10px; text-align:center; width:80px;">操作</th>
+                </tr>
+            </thead>
+            <tbody id="adminLevelTableBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<!--  📦 寄存服務參數 -->
+<div id="tab-lockers" class="admin-tab-content" style="display: none;">
+    <div class="admin-card" style="background: #ffffff; padding: 18px 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 12px;">
+            <h3 style="margin: 0; color: #1e293b; font-size: 15px; display: flex; align-items: center; gap: 6px;">
+                <span>📦</span> 寄存服務參數設定
+            </h3>
+            <span style="font-size: 12px; color: #64748b;">設定店內網格櫃參數以及寄存到期跟進提醒（預設為提前 3 天、每 3 小時檢測）。</span>
+        </div>
+        
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px;">
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label style="font-size: 12px; font-weight: bold; color: #64748b; white-space: nowrap;">櫃位字頭</label>
+                <input type="text" id="adminLockerPrefixInput" placeholder="A" style="width: 80px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; font-weight: bold; color: #1e293b; text-transform: uppercase; box-sizing: border-box; height: 38px;">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label style="font-size: 12px; font-weight: bold; color: #64748b; white-space: nowrap;">網格櫃總格數</label>
+                <input type="number" id="adminLockerCountInput" min="1" max="100" value="12" style="width: 100px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; font-weight: bold; color: #1e293b; box-sizing: border-box; height: 38px;">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label style="font-size: 12px; font-weight: bold; color: #64748b; white-space: nowrap;">提前通知天數 (天)</label>
+                <input type="number" id="adminExpiryNoticeDaysInput" min="0" max="30" value="3" style="width: 110px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; font-weight: bold; color: #1e293b; box-sizing: border-box; height: 38px;">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label style="font-size: 12px; font-weight: bold; color: #64748b; white-space: nowrap;">巡檢間隔 (小時)</label>
+                <input type="number" id="adminExpiryCheckHoursInput" min="0.1" max="24" step="0.1" value="3" style="width: 110px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; font-weight: bold; color: #1e293b; box-sizing: border-box; height: 38px;">
+            </div>
+            
+            <button onclick="saveAdminLockerCount()" style="background: #2d7ef7; color: #ffffff; border: none; padding: 0 20px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; height: 38px; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; transition: background 0.2s;" onmouseover="this.style.background='#1d63d3';" onmouseout="this.style.background='#2d7ef7';">
+                <span>💾</span> 保存設定
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- 💸 支出類別參數設定面板 -->
+<div id="tab-expenses" class="admin-tab-content" style="display: none;">
+    <div class="admin-card" style="background: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+        
+        <!-- 頂部標題列：大屏左右對齊，細屏自動上下疊加 -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; border-bottom: 1px solid #f1f5f9; padding-bottom: 14px;">
+            <div>
+                <h3 style="margin: 0; color: #1e293b; font-size: 16px; font-weight: bold; display: flex; align-items: center; gap: 8px;">
+                    <span>💸</span> 支出類別參數設定
+                </h3>
+                <span style="font-size: 12px; color: #64748b; margin-top: 4px; display: block;">維護門店支出登記時可選擇嘅類別選項。</span>
+            </div>
+            
+            <!-- 新增按鈕：大屏靠右，細屏拉滿或自適應 -->
+            <button onclick="addExpenseCategoryInAdmin()" style="background: #2d7ef7; color: #ffffff; border: none; padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; flex-shrink: 0; transition: background 0.2s;" onmouseover="this.style.background='#1d63d3';" onmouseout="this.style.background='#2d7ef7';">
+                <span>➕</span> 新增類別
+            </button>
+        </div>
+        
+        <!-- 動態類別清單：使用 auto-fit Grid 实现響應式分欄 -->
+        <div id="adminExpCategoryList" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; width: 100%; box-sizing: border-box;">
+            <!-- JS 動態渲染內容 -->
+        </div>
+
+    </div>
+</div>
+
+<script src="cloud.js"></script>
+<script src="admin.js"></script>
+
+<!-- 密碼認證彈窗 -->
+<div id="pwdModal" style="display: flex; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 9999;">
+    <div id="adminPwdModalInner" style="background: white; padding: 30px; border-radius: 12px; width: 320px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+        <h3 style="margin-top: 0; color: #333; font-size: 18px;">🔐 系統管理員認證</h3>
+        <p style="color: #666; font-size: 14px; margin-bottom: 15px;">請輸入後台管理密碼以繼續：</p>
+        <input type="password" id="adminPwdInput" placeholder="請輸入密碼" style="width: 100%; padding: 12px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; text-align: center; margin-bottom: 20px;">
+        <button onclick="checkAdminPassword()" style="width: 100%; background: #2d7ef7; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: bold; font-size: 16px; cursor: pointer;">
+            確認登入
+        </button>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const pwdInput = document.getElementById("adminPwdInput");
+    if(pwdInput) pwdInput.focus();
+    
+    pwdInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") checkAdminPassword();
+    });
+});
+
+function checkAdminPassword() {
+    const pwdInput = document.getElementById("adminPwdInput");
+    const inputPwd = pwdInput.value;
+
+    if (inputPwd === "198409") {
+        const modalInner = document.getElementById("adminPwdModalInner");
+        modalInner.innerHTML = `
+            <div style="font-size: 50px; margin-bottom: 10px;">🎉</div>
+            <h3 style="color: #2ecc71; margin: 0; font-size: 20px;">認證成功！</h3>
+            <p style="color: #666; margin: 5px 0 0; font-size: 14px;">歡迎進入管理中心...</p>
+        `;
+        
+        setTimeout(() => {
+            document.getElementById("pwdModal").style.display = "none";
+        }, 300);
+
+    } else {
+        alert("❌ 密碼錯誤，拒絕進入！");
+        pwdInput.value = "";
+        location.href = "index.html"; 
+    }
+}
+
+</script>
+
+</body>
+</html>
