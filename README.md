@@ -1,4 +1,4 @@
-# 拼豆體驗館 / 麻將館 智能收銀計時系統（Easy POS）
+<img width="1920" height="879" alt="d014307c-bc01-42b8-b2fd-a88f14c6c89f" src="https://github.com/user-attachments/assets/62fcb2a1-ae93-471f-93e2-00094d6088a9" /># 拼豆體驗館 / 麻將館 智能收銀計時系統（Easy POS）
 
 [![Release](https://img.shields.io/badge/release-v1.33%20%E6%AD%A3%E5%BC%8F%E7%89%88-brightgreen)](https://github.com/Xingxiwei/easy-pos-apk/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Android%20%E6%89%8B%E6%A9%9F%20%2F%20%E5%B9%B3%E6%9D%BF-blue)](#%E9%81%A9%E7%94%A8%E8%A3%9D%E7%BD%AE%E8%88%87%E5%A0%B4%E6%99%AF)
@@ -52,8 +52,11 @@
 ---
 
 ## 介面預覽
+<img width="1920" height="879" alt="a920c547-ccbf-458a-88c0-1cac1da69ef9" src="https://github.com/user-attachments/assets/3c001652-1a13-4fab-9322-4e51e20e14a2" />
+<img width="1920" height="879" alt="31c6b3b7-46c9-45f8-a500-48a9a20bc71c" src="https://github.com/user-attachments/assets/09e3c3d4-a1b9-42c0-b05d-28dd58430ff3" />
+<img width="1920" height="879" alt="cddf08b7-a96e-4b03-a2d5-44459a5d9651" src="https://github.com/user-attachments/assets/d0318243-207f-4dcc-b919-e1048c555e87" />
+<img width="1920" height="879" alt="d014307c-bc01-42b8-b2fd-a88f14c6c89f" src="https://github.com/user-attachments/assets/4cdeb9ae-9368-488e-8455-8f7ddd42e530" />
 
-> **小提示**：你可以直接將剛才的 4 張實機截圖拖入 GitHub 的 `README.md` 編輯器，貼在這個區塊下面，訪客一看就明白有多好用！
 
 ---
 
