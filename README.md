@@ -11,7 +11,6 @@
 ## 下載安裝
 
 - **GitHub Releases（主線）**：[前往 v1.33 正式版下載頁](https://github.com/Xingxiwei/easy-pos-apk/releases/latest)
-- **國內網盤鏡像（建議內地用戶）**：`請填入 123雲盤 / 誇克網盤 連結`
 
 ### 安裝步驟
 1. 用 Android 平板下載最新 `.apk` 檔案。
